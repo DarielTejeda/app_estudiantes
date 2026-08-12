@@ -1,0 +1,161 @@
+### Nexus Academic LMS - Colección de Endpoints HTTP / REST API
+
+@baseUrl = http://localhost:8000/api/v1
+@authToken = {{login.response.body.access}}
+
+### ------------------------------------------------------------------
+### 1. AUTENTICACIÓN Y PERFIL
+### ------------------------------------------------------------------
+
+# @name login
+POST {{baseUrl}}/auth/login/
+Content-Type: application/json
+
+{
+  "email": "estudiante@unapec.edu.do",
+  "password": "Password123!"
+}
+
+###
+
+# @name refreshToken
+POST {{baseUrl}}/auth/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{login.response.body.refresh}}"
+}
+
+###
+
+# @name getProfile
+GET {{baseUrl}}/auth/profile/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name updateProfile
+PATCH {{baseUrl}}/auth/profile/
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "bio": "Estudiante de Ingeniería de Software apasionado por el desarrollo Full-Stack.",
+  "phone": "+1 809-555-0199"
+}
+
+
+### ------------------------------------------------------------------
+### 2. CURSOS Y SECCIONES
+### ------------------------------------------------------------------
+
+# @name listCourses
+GET {{baseUrl}}/courses/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name getCourseDetail
+GET {{baseUrl}}/courses/1/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name enrollWithCode
+POST {{baseUrl}}/courses/sections/enroll/
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "access_code": "SEC-MAT101-2026"
+}
+
+
+### ------------------------------------------------------------------
+### 3. MÓDULOS Y CONTENIDO
+### ------------------------------------------------------------------
+
+# @name listCourseModules
+GET {{baseUrl}}/courses/1/modules/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name markModuleItemCompleted
+POST {{baseUrl}}/courses/modules/items/1/complete/
+Authorization: Bearer {{authToken}}
+
+
+### ------------------------------------------------------------------
+### 4. ASIGNACIONES Y ENTREGAS
+### ------------------------------------------------------------------
+
+# @name listAssignments
+GET {{baseUrl}}/courses/1/assignments/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name getAssignmentDetail
+GET {{baseUrl}}/assignments/1/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name submitAssignment
+POST {{baseUrl}}/assignments/1/submit/
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "submission_text": "Adjunto el enlace a mi repositorio con la solución del proyecto.",
+  "submission_url": "https://github.com/estudiante/proyecto-lms"
+}
+
+###
+
+# @name gradeSubmission (Solo Profesor)
+POST {{baseUrl}}/assignments/submissions/1/grade/
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "score": 95.0,
+  "feedback_text": "Excelente trabajo, cumple con todos los criterios de la rúbrica."
+}
+
+
+### ------------------------------------------------------------------
+### 5. LIBRO DE CALIFICACIONES (GRADEBOOK)
+### ------------------------------------------------------------------
+
+# @name getStudentGradebook
+GET {{baseUrl}}/grades/my-grades/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name getSectionGradebook (Solo Profesor)
+GET {{baseUrl}}/grades/section/1/
+Authorization: Bearer {{authToken}}
+
+
+### ------------------------------------------------------------------
+### 6. NOTIFICACIONES Y MENSAJERÍA
+### ------------------------------------------------------------------
+
+# @name listNotifications
+GET {{baseUrl}}/notifications/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name markNotificationRead
+POST {{baseUrl}}/notifications/1/read/
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name listConversations
+GET {{baseUrl}}/messaging/conversations/
+Authorization: Bearer {{authToken}}
